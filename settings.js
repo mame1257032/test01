@@ -17,7 +17,7 @@ var LINKS = {
 // ===== 2. 關於作者 =====
 var ABOUT = {
   name: "Matcha",
-  role: "寫作者",
+  role: "Artist",
   // 一行一段，可增減
   text: [
     "自我介紹準備中。"
