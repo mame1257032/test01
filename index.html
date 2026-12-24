@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>Matcha 作品小屋</title>
+<meta name="description" content="Matcha 的個人作品小屋：原創故事、二創、自製遊戲與委託介紹。">
+<!-- ▼▼ 分享到社群時的預覽。把下面兩處「你的帳號」換成你的 GitHub 帳號 ▼▼ -->
+<meta property="og:url" content="https://你的帳號.github.io/">
+<meta property="og:image" content="https://你的帳號.github.io/images/share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matcha 作品小屋">
+<meta property="og:description" content="原創故事、二創、自製遊戲與委託介紹。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap&text=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%20.%2C%3A%3B%21%3F%27%22%28%29%2F%26%2B-" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fh:"Zen Kaku Gothic New","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--photo:url("images/background.jpg");--bg:#ececec;--page:#fff;--ink:#161616;--line:#222;--sub:#6f6f6f;--ph:#cfcfcf;--phd:#3a3a3a;--hover:#f1f1f1;--gray:#7a7a7a;--bar:rgba(255,238,192,.85);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+/* 背景照片：images/background.jpg（獨立一層固定） */
+html{background:#9fd3d6}
+html::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--photo) center/cover no-repeat}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:21px;line-height:1.8;-webkit-text-size-adjust:100%}
+h1,h2,h3,nav,.go,.bn,.tag,.crumb,.homebtn{font-family:var(--fh)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.page{max-width:1120px;margin:clamp(0px,3vw,36px) auto;background:var(--page);border:1px solid var(--bg);padding:clamp(16px,3.5vw,44px)}
+header{text-align:center;padding:10px 0 30px}
+header a{display:inline-block}
+header b{display:block;font-weight:500;font-size:clamp(25px,4vw,33px);letter-spacing:.3em;padding-left:.3em}
+header small{display:block;font-size:15px;letter-spacing:.45em;color:var(--sub);margin-top:6px;padding-left:.45em}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);border-bottom:1px solid var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.barin{max-width:1120px;margin:0 auto;padding:12px clamp(16px,3.5vw,44px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:60}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr 97.5px 1fr 1fr 1fr;column-gap:10px;align-items:end;position:relative}
+nav>*{flex:1 1 0;min-width:0}
+.logo{display:block;line-height:0}
+.logo img{display:block;width:97.5px;height:162.5px;object-fit:contain}
+nav>.dd:nth-child(7) .menu{left:auto;right:-1px}
+.soc{display:flex;justify-content:center;align-items:center;gap:22px}
+aside .soc{padding:18px 10px}
+.soc a{display:grid;place-items:center;width:34px;height:34px;line-height:0;transition:color .2s}
+aside .m.soc{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:20px;padding:18px 10px}
+.soc a:hover{color:var(--gray)}
+.soc svg{width:30px;height:30px}
+.homebtn{position:fixed;left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:60px;height:60px;display:grid;place-items:center;background:var(--page);border:1px solid var(--line);border-radius:.3rem;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:color .2s}
+.homebtn svg{width:28px;height:28px}
+.homebtn:hover{color:var(--gray)}
+@media (min-width:1280px){.homebtn{left:calc((100vw - 1120px)/2 - 80px)}}
+.cell,.top{display:block;text-align:center;font-size:18px;line-height:1.5;letter-spacing:.06em;padding:11px 6px 4px;transition:color .2s}
+.cell:hover{color:var(--gray)}
+.dd{position:relative;display:flex;justify-content:center;align-items:stretch}
+.dd .top{flex:1}
+button.top{background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;width:100%}
+.tg{width:36px;border:0;border-left:0;background:transparent;color:inherit;font:inherit;font-size:16px;cursor:pointer;padding:0}
+.dd:hover .top,.dd:hover .tg{color:var(--gray)}
+.dd.cur .top,.cell[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.menu{display:none;position:absolute;top:100%;left:-1px;min-width:calc(100% + 2px);width:max-content;max-width:86vw;margin:0;padding:0;list-style:none;background:var(--page);color:var(--ink);border:0;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.dd:hover .menu,.dd:focus-within .menu,.dd.open .menu{display:block}
+.menu a{display:block;text-align:center;font-size:18px;padding:10px 18px;letter-spacing:.05em}
+.menu a:hover{background:#ebebeb}
+.layout{display:grid;grid-template-columns:1fr 280px;border:1px solid var(--line)}
+main{min-height:420px;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.view.on{flex:1 0 auto}
+#v-home.on{display:flex;flex-direction:column}
+.hero{flex:none}
+.view{display:none}.view.on{display:block}
+.hero{position:relative;background:var(--ph);aspect-ratio:4/3}
+.hero p{position:absolute;left:0;right:0;top:9%;margin:0;text-align:center;font-size:clamp(16px,2.2vw,19px);letter-spacing:.28em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.topics{margin:0;padding:0;list-style:none}
+.topics li{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px 18px;border-top:1px solid var(--line);font-size:18px}
+.topics time{color:var(--sub);white-space:nowrap}
+.box{padding:24px 20px 30px}
+.box h1{font-size:25px;font-weight:500;letter-spacing:.2em;margin:0 0 6px}
+.lead{margin:0 0 24px;font-size:18px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 18px}
+.card .ph{aspect-ratio:4/3;background:var(--ph);margin-bottom:8px;transition:opacity .2s}
+.card:hover .ph{opacity:.75}
+.card h2{font-size:19px;font-weight:500;margin:0;letter-spacing:.06em;line-height:1.5}
+.card p{margin:0;font-size:17px;color:var(--sub)}
+.crumb{font-size:15px;color:var(--sub);margin:0 0 14px}
+.crumb a{border-bottom:1px solid var(--line)}
+.cover{aspect-ratio:16/9;background:var(--ph);margin:12px 0 20px}
+.tag{display:inline-block;font-size:17px;border:1px solid var(--line);padding:0 12px;margin:0 8px 6px 0}
+.syn{font-size:21px;margin:4px 0 0}
+.chapters{margin:calc(21px*1.8*4) 0 0}
+.chapters h2{font-size:18px;font-weight:500;letter-spacing:.14em;margin:0 0 8px;font-family:var(--fh)}
+.chapters ul{list-style:none;margin:0;padding:0}
+.chapters a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:19px;border-bottom:1px solid var(--line);transition:background .2s}
+.chapters li:first-child a{border-top:1px solid var(--line)}
+.rows{margin-top:0}
+.rows a{gap:16px}
+.date{flex:none;display:flex;align-items:center;gap:16px}
+.date time{font-size:16px;color:var(--sub)}
+.chapters a:hover{background:var(--hover)}
+.intro p{margin:0 0 .8em;font-size:19px}
+.sep{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.sec{font-family:var(--fh);font-size:19px;font-weight:500;letter-spacing:.1em;margin:20px 0 10px}
+.svc{list-style:none;margin:0;padding:0}
+.svc a{display:inline-block;font-family:var(--fh);font-size:19px;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s}
+.svc a:hover{color:var(--gray);border-bottom-color:var(--gray)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 0}
+.gi{aspect-ratio:4/3;background:var(--ph);overflow:hidden}
+.gi img{display:block;width:100%;height:100%;object-fit:cover}
+.desc{margin-top:26px;border:1px solid var(--line);padding:16px 18px;min-height:130px}
+.desc h2{font-family:var(--fh);font-size:18px;font-weight:500;letter-spacing:.14em;margin:0 0 8px}
+.desc p{margin:0;font-size:19px}
+.chn{font-family:var(--fh);font-size:20px;color:var(--sub);margin:0 0 20px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:0 0 24px;font-size:18px;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--sub)}dd{margin:0}
+.go{display:inline-block;border:1px solid var(--line);padding:6px 30px;font-size:18px;letter-spacing:.2em;transition:background .2s}
+.go:hover{background:var(--ink);color:var(--page)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:18px}
+.pn a{border-bottom:1px solid var(--line)}
+aside .m{border-top:1px solid var(--line);padding:14px 12px;text-align:center;font-size:17px;letter-spacing:.06em;display:block}
+aside .m:first-child{border-top:0}
+a.m:hover{background:var(--hover)}
+.av{width:100px;height:100px;border-radius:50%;background:var(--ph);margin:6px auto 10px}
+.m small{display:block;color:var(--sub);font-size:15px;letter-spacing:.04em;line-height:1.5;margin-top:2px}
+.row{display:flex;align-items:center;justify-content:center;gap:10px}
+.row svg{width:24px;height:24px;flex:none}
+.rec{padding:14px 0 6px!important}
+.rec h3{margin:0 0 8px;font-size:17px;font-weight:500;letter-spacing:.1em}
+.wheel{flex:1 1 0;min-height:360px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:46px 14px;scroll-padding:46px;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);scrollbar-width:thin}
+.bn{display:grid;place-items:center;aspect-ratio:2.2/1;background:var(--ph);margin-bottom:12px;scroll-snap-align:center;font-size:17px;letter-spacing:.14em;color:var(--sub);transition:opacity .2s}
+.bn:hover{opacity:.75}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s;overflow:hidden}
+.slide.on{opacity:1}
+.notice{flex:1 1 172px;min-height:172px;overflow-y:scroll;border-top:1px solid var(--line);padding:14px 20px;font-size:18px;line-height:1.8;scrollbar-width:thin;scrollbar-color:#9a9a9a #ececec}
+.notice h2{font-size:19px;font-weight:500;margin:0 0 6px}
+.notice p{margin:0 0 .9em}
+.notice hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}
+.notice::-webkit-scrollbar{width:10px}
+.notice::-webkit-scrollbar-track{background:#ececec}
+.notice::-webkit-scrollbar-thumb{background:#9a9a9a;border-radius:6px}
+.card .ph,.cover,.bn,.av,.hero{overflow:hidden}
+.ph img,.cover img,.bn img,.av img,.hero img{display:block;width:100%;height:100%;object-fit:cover}
+.hero img{position:absolute;inset:0}
+.soc a img{width:30px;height:30px;object-fit:contain}
+.homebtn img{width:28px;height:28px;object-fit:contain}
+/* 右側欄：每個區塊固定高度，不隨視窗或內容變動 */
+aside .about{height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+aside .m.soc{height:84px;padding-top:0;padding-bottom:0}
+aside>.rec{flex:1 0 430px;min-height:430px;display:flex;flex-direction:column}
+aside{display:flex;flex-direction:column}
+aside>*{flex:none}
+aside .last{height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.mail{display:grid;place-items:center;width:34px;height:34px;line-height:0;transition:color .2s}
+.mail svg,.mail img{width:30px;height:30px;object-fit:contain}
+.mail:hover{color:var(--gray)}
+/* 閱讀頁：隱藏右側欄 */
+.solo{grid-template-columns:1fr}
+.solo main{border-right:0}
+.solo aside{display:none}
+.read{font-size:21px;line-height:2.1;max-width:34em;margin:0 auto 28px}
+.read p{margin:0 0 1.4em;text-indent:1em}
+.back{text-align:center;margin:0}
+.warn{margin:0;padding:12px 16px;background:#fff3c4;text-align:center;font-size:16px}
+.about-top{display:flex;align-items:center;gap:20px;margin:0 0 22px}
+.about-top .av{margin:0;flex:none}
+.about-top h1,.about-top .lead{margin:0}
+[hidden]{display:none!important}
+/* 平板／手機：導引列只留 Logo，其餘項目收進右上角選單 */
+.bar .burger{display:none;position:absolute;top:12px;right:clamp(12px,3.5vw,44px);width:46px;height:46px;border:0;background:transparent;color:var(--ink);cursor:pointer;place-items:center;border-radius:.3rem;transition:color .2s}
+.burger:hover{color:var(--gray)}
+.burger svg{width:30px;height:30px}
+.drawer{display:none;position:absolute;left:0;right:0;top:100%;background:var(--page);box-shadow:0 10px 18px rgba(0,0,0,.18);max-height:calc(100vh - 140px);overflow:auto}
+.drawer .ah{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font-family:var(--fh);font-size:18px;letter-spacing:.06em;padding:14px 8px;cursor:pointer}
+.drawer .ah:hover,.drawer li a:hover{background:#ebebeb}
+.drawer ul{list-style:none;margin:0;padding:0 0 8px;display:none}
+.drawer .acc.open ul{display:block}
+.drawer li a{display:block;text-align:center;font-family:var(--fh);font-size:18px;padding:10px 8px}
+footer{text-align:center;font-size:16px;color:var(--sub);letter-spacing:.08em;padding:26px 0 4px}
+footer p{margin:2px 0}
+footer a{border-bottom:1px solid var(--line)}
+@media (max-width:760px){
+ .layout{grid-template-columns:1fr}
+ main{border-right:0;border-bottom:1px solid var(--line)}
+ aside{display:grid;grid-template-columns:1fr 1fr}
+ aside .m:nth-child(2n){border-left:1px solid var(--line)}
+ aside .rec,aside .last{grid-column:1/-1;border-left:0!important}
+ aside .m:nth-child(-n+2){border-top:0}
+ aside .m.soc{height:auto}
+}
+@media (max-width:1100px){
+ nav{grid-template-columns:1fr;column-gap:0}
+ nav>.dd{display:none}
+ .logo{justify-self:center}
+ .bar .burger{display:grid}
+ .bar.open .drawer{display:block}
+}
+@media (max-width:560px){.logo img{width:65px;height:108.3px}}
+@media (min-width:1101px){.drawer{display:none!important}}
+@media (max-width:760px){.homebtn{width:48px;height:48px}.homebtn svg{width:24px;height:24px}}
+@media (max-width:560px){.grid,.gallery{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="homebtn" href="#home" aria-label="回到首頁" data-icon="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
+<div class="bar"><div class="barin">
+  <nav aria-label="主選單" id="nav">
+    <div class="dd" data-k="articles"><a class="top" href="#articles">ARTICLES</a><ul class="menu"></ul></div>
+    <div class="dd" data-k="original"><button class="top" type="button" aria-haspopup="true">ORIGINAL</button><ul class="menu"></ul></div>
+    <div class="dd" data-k="fanwork"><button class="top" type="button" aria-haspopup="true">DERIVATIVE</button><ul class="menu"></ul></div>
+    <a class="logo" href="#home" aria-label="Logo"><img src="images/logo.png" width="98" height="163" alt="Logo"></a>
+    <div class="dd" data-k="games"><button class="top" type="button" aria-haspopup="true">GAMES</button><ul class="menu"></ul></div>
+    <div class="dd" data-k="aus"><button class="top" type="button" aria-haspopup="true">AUs</button><ul class="menu"></ul></div>
+    <div class="dd" data-k="ncc"><a class="top" href="#ncc" aria-haspopup="true">COMMISSIONS</a><ul class="menu"></ul></div>
+  </nav>
+</div>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="drawer" id="drawer"></div>
+</div>
+<div class="page">
+    <div class="layout" id="layout">
+    <main>
+      <section class="view" id="v-home">
+        <div class="hero" id="hero" role="region" aria-label="圖片輪播"></div>
+        <div class="notice" tabindex="0" role="region" aria-label="版權聲明（可上下捲動）">
+          <h2>Copyright Notice</h2>
+          <p>All original worldbuilding and related creative works featured on this website belong to me, including but not limited to illustrations, artwork, written content, articles, character designs, and other derivative works.</p>
+          <p>Unauthorized reposting on other platforms, misuse, appropriation, imitation, plagiarism, or any other form of unauthorized use is strictly prohibited.</p>
+          <p>The use of any content from this website for AI training, dataset collection, AI-generated content, or any other AI-related purposes is strictly prohibited. Unauthorized use on YouTube, TikTok, or any other video-sharing or social media platforms is also prohibited.</p>
+          <p>All rights reserved.</p>
+          <hr>
+          <h2>版權聲明</h2>
+          <p>本網站所展示之原創世界觀及其相關創作，均為本人所有，包括但不限於圖片、插畫、文字、文章、角色設定及其他衍生內容。</p>
+          <p>未經本人事先明確授權，禁止以任何形式轉載至其他平台、盜用、擅自挪用、仿作、抄襲或將上述內容用於任何其他用途。</p>
+          <p>此外，嚴禁將本網站任何內容用於 AI 訓練、資料集收集、AI 生成或其他 AI 相關用途，亦禁止未經授權使用於 YouTube、TikTok（抖音）及其他影音或社群平台。</p>
+          <p>All rights reserved.</p>
+        </div>
+      </section>
+      <section class="view box" id="v-list"></section>
+      <section class="view box" id="v-work"></section>
+      <section class="view box" id="v-read"></section>
+    </main>
+    <aside>
+      <a class="m about" href="#about"><div class="av"></div>關於作者<small id="who"></small></a>
+      <div class="m soc">
+        <a href="#home" target="_blank" rel="noopener noreferrer" aria-label="X(Twitter)" data-icon="x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#home" target="_blank" rel="noopener noreferrer" aria-label="VGen" data-icon="vgen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M7 8l5 9 5-9"/></svg></a>
+        <a href="#home" target="_blank" rel="noopener noreferrer" aria-label="straw.page" data-icon="straw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M15.4 8.9C15 7.6 13.7 6.9 12 6.9c-2 0-3.4 1-3.4 2.5 0 3.5 6.9 1.6 6.9 5.2 0 1.6-1.5 2.6-3.5 2.6-1.8 0-3.2-.8-3.6-2.2"/></svg></a>
+      </div>
+      <div class="m rec"><h3>本月推薦</h3><div class="wheel" id="wheel" tabindex="0" role="region" aria-label="本月推薦橫幅，可上下捲動"></div></div>
+      <div class="m last">商業委託請來信<a class="mail" href="#home" aria-label="寄信給 Matcha" data-icon="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></div>
+    </aside>
+  </div>
+  <footer><p>© 2026 All Rights Reserved. No unauthorized use, reposting, or AI training.</p><p>Background photo: <a href="https://www.magnific.com/free-photo/beautiful-beach-sea_4099047.htm" target="_blank" rel="noopener noreferrer">lifeforstock / Magnific</a></p></footer>
+</div>
+<script src="settings.js"></script>
+<script>
+// ===== 以下是程式，一般不用改；內容都在 settings.js =====
+var BROKEN = typeof CAT === 'undefined';
+if (typeof IMG === 'undefined') var IMG = {};
+if (typeof CAT === 'undefined') var CAT = {};
+if (typeof REC === 'undefined') var REC = [];
+if (typeof LINKS === 'undefined') var LINKS = {};
+if (typeof ABOUT === 'undefined') var ABOUT = {};
+if (BROKEN) document.body.insertAdjacentHTML('afterbegin', '<p class="warn">settings.js 讀取失敗：可能是檔案沒上傳，或剛剛修改時少了引號、逗號。</p>');
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+var $ = function (s) { return document.querySelectorAll(s); };
+var q = function (s) { return document.querySelector(s); };
+var byId = function (id) { return document.getElementById(id); };
+var safe = function (f) { try { f(); } catch (e) { if (window.console) console.warn(e); } };
+var pic = function (src, alt) { return src ? '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '">' : ''; };
+var items = function (k) { return ((CAT[k] && CAT[k].items) || []).filter(function (it) { if (it && !it.folder && it.file) it.folder = it.file; return it && !it.hide; }); };
+var menuItems = function (k) { return CAT[k] && CAT[k].list ? [] : items(k); };   // list: true 的分類不展開下拉選單
+var urlOf = function (k, it) { return '#' + k + '/' + it.folder; };
+var idxOf = function (k, f) { var a = items(k); for (var i = 0; i < a.length; i++) if (a[i].folder === f) return i; return -1; };
+var tagsOf = function (it) { return it.tags || []; };
+var chapsOf = function (it) { return (it && !it.gallery && it.chapters) || []; };
+
+// 套用圖片設定
+safe(function () { var l = q('.logo img'); if (l && IMG.logo) l.src = IMG.logo; });
+safe(function () { var a = q('.av'); if (a && IMG.avatar) a.innerHTML = pic(IMG.avatar, '作者頭像'); });
+safe(function () {
+  var ic = IMG.icons || {};
+  $('[data-icon]').forEach(function (el) { var s = ic[el.dataset.icon]; if (s) el.innerHTML = pic(s, el.getAttribute('aria-label') || ''); });
+});
+
+safe(function () {
+  var w = byId('who'); if (w) w.textContent = [ABOUT.name, ABOUT.role].filter(Boolean).join('・');
+  ['x', 'vgen', 'straw', 'mail'].forEach(function (k) {
+    var el = q('[data-icon="' + k + '"]'), v = k === 'mail' ? LINKS.email : LINKS[k]; if (!el) return;
+    if (!v) { (k === 'mail' ? el.closest('.last') : el).hidden = true; return; }
+    el.href = k === 'mail' ? 'mailto:' + v : v;
+  });
+});
+
+// 首頁圖片輪播（滑鼠移上去暫停，移開繼續）
+safe(function () {
+  var box = byId('hero'), list = (IMG.hero || []).filter(Boolean);
+  if (!box || !list.length) return;
+  box.innerHTML = list.map(function (s, i) { return '<div class="slide' + (i ? '' : ' on') + '"><img src="' + esc(s) + '" alt=""></div>'; }).join('');
+  var sl = box.querySelectorAll('.slide'), n = 0, paused = false;
+  if (sl.length < 2) return;
+  box.addEventListener('mouseenter', function () { paused = true; });
+  box.addEventListener('mouseleave', function () { paused = false; });
+  setInterval(function () { if (paused) return; sl[n].classList.remove('on'); n = (n + 1) % sl.length; sl[n].classList.add('on'); }, 4000);
+});
+
+// 導引列下拉選單
+function closeMenus() { $('.dd').forEach(function (d) { d.classList.remove('open'); }); }
+safe(function () {
+  $('.dd').forEach(function (dd) {
+    safe(function () {
+      var k = dd.dataset.k;
+      if (!CAT[k]) { dd.style.display = 'none'; return; }
+      var menu = dd.querySelector('.menu');
+      if (menu && !menuItems(k).length) { menu.remove(); menu = null; }
+      if (menu) menu.innerHTML = items(k).map(function (it, i) { return '<li><a href="' + urlOf(k, it) + '">' + esc(it.t) + '</a></li>'; }).join('');
+      var top = dd.querySelector('.top');
+      if (top) top.addEventListener('click', function (e) {
+        if (!menu || !matchMedia('(hover:none)').matches) return;
+        if (!dd.classList.contains('open')) { e.preventDefault(); closeMenus(); dd.classList.add('open'); }
+        else if (top.tagName === 'BUTTON') { dd.classList.remove('open'); }
+      });
+    });
+  });
+});
+
+// 平板／手機：右上角選單
+var bar = q('.bar'), burger = q('.burger'), drawer = byId('drawer');
+function setBurger(o) {
+  if (!bar || !burger) return;
+  bar.classList.toggle('open', o);
+  burger.setAttribute('aria-expanded', o);
+  burger.setAttribute('aria-label', o ? '關閉選單' : '開啟選單');
+  var p = burger.querySelector('path'); if (p) p.setAttribute('d', o ? 'M5 5l14 14M19 5L5 19' : 'M4 7h16M4 12h16M4 17h16');
+}
+function closeDrawer() { setBurger(false); }
+safe(function () {
+  if (!drawer) return;
+  drawer.innerHTML = Object.keys(CAT).map(function (k) {
+    if (!menuItems(k).length) return '<a class="ah" href="#' + k + '">' + esc(CAT[k].n || k) + '</a>';
+    return '<div class="acc"><button type="button" class="ah" aria-expanded="false">' + esc(CAT[k].n || k) + '<span aria-hidden="true">＋</span></button><ul>' + (CAT[k].intro ? '<li><a href="#' + k + '">介紹</a></li>' : '') +
+      items(k).map(function (it, i) { return '<li><a href="' + urlOf(k, it) + '">' + esc(it.t) + '</a></li>'; }).join('') + '</ul></div>';
+  }).join('');
+  drawer.querySelectorAll('button.ah').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.parentNode, o = !a.classList.contains('open');
+      drawer.querySelectorAll('.acc').forEach(function (x) { x.classList.remove('open'); x.querySelector('.ah').setAttribute('aria-expanded', 'false'); x.querySelector('span').textContent = '＋'; });
+      if (o) { a.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.querySelector('span').textContent = '－'; }
+    });
+  });
+});
+safe(function () { if (burger) burger.addEventListener('click', function (e) { e.stopPropagation(); setBurger(!(bar && bar.classList.contains('open'))); }); });
+document.addEventListener('click', function (e) { safe(function () { if (!e.target.closest('.dd')) closeMenus(); if (!e.target.closest('.bar')) closeDrawer(); }); });
+
+// 本月推薦橫幅
+safe(function () {
+  var w = byId('wheel'); if (!w) return;
+  w.innerHTML = REC.map(function (r, i) {
+    var k = Object.keys(CAT).filter(function (c) { return idxOf(c, r.work) >= 0; })[0]; if (!k) return '';
+    var it = items(k)[idxOf(k, r.work)];
+    return '<a class="bn" href="' + urlOf(k, it) + '" aria-label="推薦 ' + (i + 1) + '：' + esc(it.t) + '">' + (r.banner ? pic(r.banner, '') : esc(it.t)) + '</a>';
+  }).join('');
+});
+
+// 頁面切換（同一頁內）
+function setView(id, html) { var e = byId(id); if (!e) return; if (html != null) e.innerHTML = html; e.classList.add('on'); }
+// 讀取一話的內文（novels/代號/01.txt）。空行會略過，每一行就是一段
+var loadNo = 0;
+function loadText(path) {
+  var no = ++loadNo, put = function (t) { var e = byId('text'); if (e && no === loadNo) e.innerHTML = t; };
+  if (location.protocol === 'file:') { put('<p>內文需要放上網站後才會顯示，目前是電腦預覽。</p>'); return; }
+  fetch(path, { cache: 'no-cache' }).then(function (r) {
+    if (r.status === 404) return ''; if (!r.ok) throw 0; return r.text();
+  }).then(function (t) {
+    var ps = t.replace(/^\uFEFF/, '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    put(ps.length ? ps.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') : '<p>內文準備中。</p>');
+  }).catch(function () { put('<p>內文讀取失敗，請重新整理再試一次。</p>'); });
+}
+var SITE = 'Matcha 作品小屋';
+// 網址格式：#分類　#分類/作品代號　#分類/作品代號/第幾話　#about
+function show() {
+  safe(function () {
+    var p = location.hash.slice(1).split('/'), key = CAT[p[0]] ? p[0] : null, d = key && CAT[key], title = SITE, solo = false;
+    var list = key ? items(key) : [], i = key && p[1] ? idxOf(key, p[1]) : -1, it = list[i], ch = chapsOf(it), c = it && /^\d+$/.test(p[2] || '') ? +p[2] : 0;
+    if (c > ch.length) c = 0;
+    loadNo++;
+    ['v-home', 'v-list', 'v-work', 'v-read'].forEach(function (id) { var e = byId(id); if (e) e.classList.remove('on'); });
+    var name = d && (d.n || key), trail = '<p class="crumb"><a href="#home">HOME</a> / ';
+    var link = function (h, t) { return '<a href="' + h + '">' + t + '</a>'; };
+    if (it && c) {
+      var back = urlOf(key, it); solo = true;
+      setView('v-read', trail + link('#' + key, esc(name)) + ' / ' + link(back, esc(it.t)) + ' / ' + esc(ch[c - 1]) + '</p>' +
+        '<h1>' + esc(it.t) + '</h1><p class="chn">' + esc(ch[c - 1]) + '</p><article class="read" id="text"><p>讀取中…</p></article>' +
+        '<div class="pn"><span>' + (c > 1 ? link(back + '/' + (c - 1), '‹ ' + esc(ch[c - 2])) : '') + '</span>' + link(back, '章節選取') + '<span>' + (c < ch.length ? link(back + '/' + (c + 1), esc(ch[c]) + ' ›') : '') + '</span></div>');
+      loadText('novels/' + it.folder + '/' + (c < 10 ? '0' : '') + c + '.txt');
+      title = it.t + '｜' + ch[c - 1] + '｜' + SITE;
+    } else if (it && d.list) {
+      solo = true;
+      setView('v-read', trail + link('#' + key, esc(name)) + ' / ' + esc(it.t) + '</p>' +
+        '<h1>' + esc(it.t) + '</h1><p class="chn">' + esc(it.date || '') + '</p><article class="read" id="text"><p>讀取中…</p></article>' +
+        '<div class="pn"><span>' + (i > 0 ? link(urlOf(key, list[i - 1]), '‹ ' + esc(list[i - 1].t)) : '') + '</span>' + link('#' + key, '文章列表') + '<span>' + (i < list.length - 1 ? link(urlOf(key, list[i + 1]), esc(list[i + 1].t) + ' ›') : '') + '</span></div>');
+      loadText('articles/' + it.folder + '.txt');
+      title = it.t + '｜' + name + '｜' + SITE;
+    } else if (it) {
+      var tg = '<p>' + tagsOf(it).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</p>', core;
+      if (it.text || it.games) {
+        var gs = it.games || [];
+        core = '<h1>' + esc(it.t) + '</h1>' + (it.text ? '<div class="intro">' + it.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' : '') +
+          (gs.length ? '<div class="grid">' + gs.map(function (g) {
+            var tag = g.url ? 'a' : 'div';
+            return '<' + tag + ' class="card"' + (g.url ? ' href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"' : '') + '><div class="ph">' + pic(g.cover, '') + '</div><h2>' + esc(g.t) + '</h2><p>' + esc(g.desc || '') + '</p></' + tag + '>';
+          }).join('') + '</div>' : it.games ? '<p class="lead">遊戲準備中。</p>' : '');
+      } else if (it.gallery) {
+        core = '<h1>' + esc(it.t) + '</h1>' + tg +
+          '<div class="gallery">' + it.gallery.map(function (g, x) { return '<div class="gi">' + pic(g, it.t + ' ' + (x + 1)) + '</div>'; }).join('') + '</div>' +
+          '<div class="desc"><h2>說明</h2><p>' + esc(it.desc || '說明準備中。') + '</p></div>';
+      } else {
+        core = '<h1>' + esc(it.t) + '</h1><div class="cover">' + pic(it.cover, it.t + ' 封面') + '</div>' + tg +
+          '<p class="syn">' + esc(it.syn || '簡介準備中。') + '</p>' +
+          (ch.length ? '<div class="chapters"><h2>章節</h2><ul>' + ch.map(function (nm, x) { return '<li><a href="' + urlOf(key, it) + '/' + (x + 1) + '"><span>' + esc(nm) + '</span><span aria-hidden="true">›</span></a></li>'; }).join('') + '</ul></div>' : '');
+      }
+      setView('v-work', trail + link('#' + key, esc(name)) + ' / ' + esc(it.t) + '</p>' + core +
+        '<div class="pn"><span>' + (i > 0 ? link(urlOf(key, list[i - 1]), '‹ ' + esc(list[i - 1].t)) : '') + '</span><span>' + (i < list.length - 1 ? link(urlOf(key, list[i + 1]), esc(list[i + 1].t) + ' ›') : '') + '</span></div>');
+      title = it.t + '｜' + name + '｜' + SITE;
+    } else if (key) {
+      var body;
+      if (d.list) {
+        body = list.length ? '<div class="chapters rows"><ul>' + list.map(function (x) { return '<li><a href="' + urlOf(key, x) + '"><span>' + esc(x.t) + '</span><span class="date">' + (x.date ? '<time>' + esc(x.date) + '</time>' : '') + '<span aria-hidden="true">›</span></span></a></li>'; }).join('') + '</ul></div>' : '';
+      } else if (d.intro || (list.length && !list.some(function (x) { return x.cover; }))) {
+        body = (d.intro ? '<div class="intro">' + d.intro.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div><hr class="sep"><h2 class="sec">服務項目</h2>' : '') + '<ul class="svc">' +
+          list.map(function (x) { return '<li>' + link(urlOf(key, x), esc(x.t)) + '</li>'; }).join('') + '</ul>';
+      } else {
+        body = '<div class="grid">' + list.map(function (x) { return '<a class="card" href="' + urlOf(key, x) + '"><div class="ph">' + pic(x.cover, '') + '</div><h2>' + esc(x.t) + '</h2><p>' + esc(tagsOf(x).join('・')) + '</p></a>'; }).join('') + '</div>';
+      }
+      setView('v-list', '<h1>' + esc(name) + '</h1><p class="lead">' + esc(d.lead || '') + (list.length ? '' : '（準備中）') + '</p>' + body);
+      title = name + '｜' + SITE;
+    } else if (p[0] === 'about') {
+      setView('v-list', '<div class="about-top"><div class="av">' + pic(IMG.avatar, '作者頭像') + '</div><div><h1>' + esc(ABOUT.name || '') + '</h1><p class="lead">' + esc(ABOUT.role || '') + '</p></div></div><div class="intro">' +
+        (ABOUT.text || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>');
+      title = '關於作者｜' + SITE;
+    } else { setView('v-home'); }
+    $('.dd').forEach(function (dd) { dd.classList.toggle('cur', dd.dataset.k === key); });
+    var L = byId('layout'); if (L) L.classList.toggle('solo', solo);
+    closeMenus(); closeDrawer();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    document.title = title; window.scrollTo(0, 0);
+  });
+}
+window.addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>
