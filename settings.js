@@ -50,14 +50,27 @@ var REC = [
   { name: "好友 7", banner: "images/banner/7.jpg", url: "" },
 ];
 
+// ===== 背景音樂 =====
+// 只有一首時會自動重複播放，面板只顯示播放鍵。想換歌就改這一行的曲名、作者和檔名
+// 之後想放多首，就一首一行，隨機、上下首、循環的按鈕會自動出現
+// 在行首加 // 隱藏，左下角的音樂按鈕也會消失
+var MUSIC = [
+  { title: "Flowers at night", artist: "Flehmann", src: "music/BGM_01.mp3", cover: "music/cover01.jpg" },
+];
+var MUSIC_VOLUME = 0.4;       // 預設音量，0 到 1，0.4 就是 40%
+var MUSIC_AUTOPLAY = true;    // true＝訪客第一次點網頁時開始播；false＝要自己按播放
+
 // ===== 5. 作品 =====
 // t        標題
-// folder   代號（只用小寫英文、數字、-，不能重複）。內文放在 novels/代號/01.txt、02.txt、03.txt…
-//          公開後盡量不要改，否則別人存的連結會失效
+// folder   代號（只用小寫英文、數字、-，不能重複）。公開後盡量不要改，否則別人存的連結會失效
 // tags     標籤
-// cover    封面圖（建議 800x600）
+// cover    作品頁最上面的圖（建議 1600x900），可左右滑動，一張一行，可增減；第一張也是列表的封面
+//          不用的那張，在行首加 // 就會隱藏。只剩一張時就固定顯示
 // syn      作品簡介
-// chapters 每一話的名稱，幾話就寫幾個，數量沒有上限；寫 [] 就不顯示章節
+// episodes 漫畫連載，一話一行。ep 是圖片資料夾名，pages 是這一話有幾頁
+//          圖片放在 comics/作品代號/ep/ 裡：cover.jpg（列表小圖）、01.jpg、02.jpg、03.jpg…
+//          圖片是 png 的話加上 ext: "png"。不用的那一話，在行首加 // 就會隱藏
+// url      填了就不進作品頁，直接開新分頁連到那個網址
 // soon     { t: "準備中", soon: true }, 會在選單顯示一行不能點的字
 // hide     想暫時隱藏某件作品，在 t 的上一行加上 hide: true,
 var CAT = {
@@ -73,25 +86,46 @@ var CAT = {
       t: "本　家",
       folder: "main-story",
       tags: ["極長篇", "群像劇"],
-      cover: "images/covers/main-story.jpg",
+      cover: [
+        "images/covers/main-story.jpg",
+        "images/covers/main-story-2.jpg",
+        "images/covers/main-story-3.jpg",
+      ],
       syn: "",
-      chapters: []
+      episodes: [
+      ]
     },
     {
       t: "【星星之子】",
       folder: "star-child",
       tags: ["中篇", "完結"],
-      cover: "images/covers/star-child.jpg",
+      cover: [
+        "images/covers/star-child.jpg",
+        "images/covers/star-child-2.jpg",
+        "images/covers/star-child-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      episodes: [
+        { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+        { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+        { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+      ]
     },
     {
       t: "【妖怪旅館】",
       folder: "monster-inn",
       tags: ["短篇", "完結"],
-      cover: "images/covers/monster-inn.jpg",
+      cover: [
+        "images/covers/monster-inn.jpg",
+        "images/covers/monster-inn-2.jpg",
+        "images/covers/monster-inn-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      episodes: [
+        { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+        { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+        { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+      ]
     }
   ]},
   fanwork: { n: "DERIVATIVE", lead: "對喜歡的作品與角色，寫下的心意。", items: [
@@ -99,41 +133,77 @@ var CAT = {
       t: "【A Date with Death 2】",
       folder: "adwd2",
       tags: ["作品名", "短篇"],
-      cover: "images/covers/adwd2.jpg",
+      cover: [
+        "images/covers/adwd2.jpg",
+        "images/covers/adwd2-2.jpg",
+        "images/covers/adwd2-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      url: ""   // 填上網址後，選單和卡片會直接開新分頁連過去
     },
     {
       t: "【Orion Blue】",
       folder: "orion-blue",
       tags: ["作品名", "連載"],
-      cover: "images/covers/orion-blue.jpg",
+      cover: [
+        "images/covers/orion-blue.jpg",
+        "images/covers/orion-blue-2.jpg",
+        "images/covers/orion-blue-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      episodes: [
+        { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+        { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+        { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+      ]
     },
     {
       t: "【Baldur's Gate 3】",
       folder: "bg3",
       tags: ["作品名", "賀圖文"],
-      cover: "images/covers/bg3.jpg",
+      cover: [
+        "images/covers/bg3.jpg",
+        "images/covers/bg3-2.jpg",
+        "images/covers/bg3-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      episodes: [
+        { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+        { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+        { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+      ]
     },
     {
       t: "【Honkai: Star Rail】",
       folder: "star-rail",
       tags: ["作品名", "短篇"],
-      cover: "images/covers/star-rail.jpg",
+      cover: [
+        "images/covers/star-rail.jpg",
+        "images/covers/star-rail-2.jpg",
+        "images/covers/star-rail-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      episodes: [
+        { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+        { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+        { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+      ]
     },
     {
       t: "二創標題 E",
       folder: "fanwork-e",
       tags: ["作品名", "中篇"],
-      cover: "images/covers/fanwork-e.jpg",
+      cover: [
+        "images/covers/fanwork-e.jpg",
+        "images/covers/fanwork-e-2.jpg",
+        "images/covers/fanwork-e-3.jpg",
+      ],
       syn: "",
-      chapters: ["第一話", "第二話", "第三話"]
+      episodes: [
+        { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+        { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+        { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+      ]
     }
   ]},
   // GAMES：每個子項目可以放 text（文字介紹，一行一段）或 games（遊戲清單）
@@ -175,41 +245,81 @@ var CAT = {
     //   t: "現代都會 AU",
     //   folder: "modern",
     //   tags: ["短篇", "完結"],
-    //   cover: "images/covers/modern.jpg",
+    //   cover: [
+    //     "images/covers/modern.jpg",
+    //     "images/covers/modern-2.jpg",
+    //     "images/covers/modern-3.jpg",
+    //   ],
     //   syn: "",
-    //   chapters: ["第一話", "第二話", "第三話"]
+    //   episodes: [
+    //     { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+    //     { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+    //     { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+    //   ]
     // },
     // {
     //   t: "咖啡店 AU",
     //   folder: "cafe",
     //   tags: ["中篇", "連載中"],
-    //   cover: "images/covers/cafe.jpg",
+    //   cover: [
+    //     "images/covers/cafe.jpg",
+    //     "images/covers/cafe-2.jpg",
+    //     "images/covers/cafe-3.jpg",
+    //   ],
     //   syn: "",
-    //   chapters: ["第一話", "第二話", "第三話"]
+    //   episodes: [
+    //     { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+    //     { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+    //     { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+    //   ]
     // },
     // {
     //   t: "古風 AU",
     //   folder: "ancient",
     //   tags: ["長篇", "連載中"],
-    //   cover: "images/covers/ancient.jpg",
+    //   cover: [
+    //     "images/covers/ancient.jpg",
+    //     "images/covers/ancient-2.jpg",
+    //     "images/covers/ancient-3.jpg",
+    //   ],
     //   syn: "",
-    //   chapters: ["第一話", "第二話", "第三話"]
+    //   episodes: [
+    //     { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+    //     { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+    //     { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+    //   ]
     // },
     // {
     //   t: "異世界 AU",
     //   folder: "otherworld",
     //   tags: ["短篇", "完結"],
-    //   cover: "images/covers/otherworld.jpg",
+    //   cover: [
+    //     "images/covers/otherworld.jpg",
+    //     "images/covers/otherworld-2.jpg",
+    //     "images/covers/otherworld-3.jpg",
+    //   ],
     //   syn: "",
-    //   chapters: ["第一話", "第二話", "第三話"]
+    //   episodes: [
+    //     { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+    //     { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+    //     { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+    //   ]
     // },
     // {
     //   t: "校園 AU",
     //   folder: "school",
     //   tags: ["短篇", "準備中"],
-    //   cover: "images/covers/school.jpg",
+    //   cover: [
+    //     "images/covers/school.jpg",
+    //     "images/covers/school-2.jpg",
+    //     "images/covers/school-3.jpg",
+    //   ],
     //   syn: "",
-    //   chapters: ["第一話", "第二話", "第三話"]
+    //   episodes: [
+    //     { ep: "01", t: "第一話", date: "2026.12.21", pages: 3 },
+    //     { ep: "02", t: "第二話", date: "2026.12.22", pages: 3 },
+    //     { ep: "03", t: "第三話", date: "2026.12.23", pages: 3 },
+    //   ]
     // }
   ]},
   ncc: { n: "COMMISSIONS", lead: "非商業委託的服務項目。",
