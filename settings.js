@@ -57,7 +57,7 @@ var REC = [
 var MUSIC = [
   { title: "Morning", artist: "Sharou", src: "music/BGM_01.mp3", cover: "music/cover01.jpg" },
 ];
-var MUSIC_VOLUME = 0.4;       // 預設音量，0 到 1，0.4 就是 40%
+var MUSIC_VOLUME = 0.2;       // 預設音量，0 到 1，0.4 就是 40%
 var MUSIC_AUTOPLAY = true;    // true＝訪客第一次點網頁時開始播；false＝要自己按播放
 
 // ===== 5. 作品 =====
