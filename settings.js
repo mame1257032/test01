@@ -55,7 +55,7 @@ var REC = [
 // 之後想放多首，就一首一行，隨機、上下首、循環的按鈕會自動出現
 // 在行首加 // 隱藏，左下角的音樂按鈕也會消失
 var MUSIC = [
-  { title: "Flowers at night", artist: "Flehmann", src: "music/BGM_01.mp3", cover: "music/cover01.jpg" },
+  { title: "Morning", artist: "sharou", src: "music/BGM_01.mp3", cover: "music/cover01.jpg" },
 ];
 var MUSIC_VOLUME = 0.1;       // 預設音量，0 到 1，0.4 就是 40%
 var MUSIC_AUTOPLAY = true;    // true＝訪客第一次點網頁時開始播；false＝要自己按播放
